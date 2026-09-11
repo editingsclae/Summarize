@@ -1,112 +1,125 @@
 import React, { useState } from 'react';
-import { Lightbulb, ChevronRight } from 'lucide-react';
+import { Lightbulb, ChevronDown, ChevronUp } from 'lucide-react';
 import { KeyTakeaway } from '../../types/summary';
 
 interface KeyTakeawaysProps {
   takeaways: KeyTakeaway[];
 }
 
+const PREVIEW_COUNT = 3;
+
+const importanceConfig = {
+  high: {
+    dot: 'bg-rose-500',
+    label: 'High priority',
+    badge: 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-200/70 dark:border-rose-800/50',
+  },
+  medium: {
+    dot: 'bg-amber-500',
+    label: 'Medium priority',
+    badge: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200/70 dark:border-amber-800/50',
+  },
+  low: {
+    dot: 'bg-neutral-400',
+    label: 'Low priority',
+    badge: 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400 border-neutral-200 dark:border-neutral-700',
+  },
+} as const;
+
 export const KeyTakeaways: React.FC<KeyTakeawaysProps> = ({ takeaways }) => {
   const [showAll, setShowAll] = useState(false);
 
   if (!takeaways || takeaways.length === 0) return null;
 
-  const displayList = showAll ? takeaways : takeaways.slice(0, 3);
-
-  // Derive badge type and color per card
-  const getBadgeInfo = (takeaway: KeyTakeaway, index: number) => {
-    // If the title or summary hints at importance, map accordingly
-    const text = (takeaway.title + ' ' + takeaway.summary).toLowerCase();
-    
-    if (takeaway.importance === 'high' || text.includes('must') || text.includes('critical') || index === 0) {
-      return {
-        label: 'IMPORTANT',
-        circleBg: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300',
-        badgeBg: 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-200/60 dark:border-rose-900/50'
-      };
-    }
-    if (text.includes('recommend') || text.includes('should') || text.includes('action') || index === 2) {
-      return {
-        label: 'RECOMMENDATION',
-        circleBg: 'bg-amber-100 text-amber-700 dark:bg-amber-950/80 dark:text-amber-300',
-        badgeBg: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-900/50'
-      };
-    }
-    if (takeaway.importance === 'medium' || text.includes('key') || text.includes('core')) {
-      return {
-        label: 'KEY IDEA',
-        circleBg: 'bg-purple-100 text-purple-700 dark:bg-purple-950/80 dark:text-purple-300',
-        badgeBg: 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border-purple-200/60 dark:border-purple-900/50'
-      };
-    }
-    return {
-      label: 'FACT',
-      circleBg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300',
-      badgeBg: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200/60 dark:border-blue-900/50'
-    };
-  };
+  const hasMore = takeaways.length > PREVIEW_COUNT;
+  const displayList = showAll ? takeaways : takeaways.slice(0, PREVIEW_COUNT);
 
   return (
-    <div className="space-y-4">
-      {/* Section Header */}
+    <div className="space-y-3">
+      {/* Section header */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-            <Lightbulb className="w-4 h-4" />
+        <div className="flex items-center gap-2">
+          <div className="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center shrink-0">
+            <Lightbulb className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
           </div>
-          <h2 className="text-base font-bold text-neutral-900 dark:text-white tracking-tight">
+          <h2 className="text-sm font-semibold text-neutral-900 dark:text-white tracking-tight">
             Key Takeaways
           </h2>
+          <span className="text-[11px] font-medium text-neutral-400 dark:text-neutral-500 ml-0.5">
+            {takeaways.length}
+          </span>
         </div>
 
-        {takeaways.length > 3 && (
+        {hasMore && (
           <button
             type="button"
             onClick={() => setShowAll(!showAll)}
-            className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 flex items-center gap-1 transition-colors cursor-pointer"
+            className="flex items-center gap-0.5 text-xs font-medium text-neutral-400 dark:text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors duration-150 cursor-pointer"
           >
-            <span>{showAll ? 'Show less' : 'View all'}</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            {showAll ? (
+              <><span>Show less</span><ChevronUp className="w-3.5 h-3.5" /></>
+            ) : (
+              <><span>View all</span><ChevronDown className="w-3.5 h-3.5" /></>
+            )}
           </button>
         )}
       </div>
 
-      {/* Grid of Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Cards grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {displayList.map((item, index) => {
-          const badge = getBadgeInfo(item, index);
+          const imp = item.importance ?? 'high';
+          const cfg = importanceConfig[imp as keyof typeof importanceConfig] ?? importanceConfig.high;
+
           return (
             <div
               key={index}
-              className="bg-white dark:bg-[#0D1321] rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 p-5 flex flex-col justify-between shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-neutral-300 dark:hover:border-neutral-700 transition-all group"
+              className="flex flex-col bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-neutral-300 dark:hover:border-neutral-700 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-150 group"
             >
-              <div>
-                <div className="flex items-start gap-3 mb-3">
-                  <div className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${badge.circleBg}`}>
-                    {index + 1}
-                  </div>
-                  <h3 className="font-bold text-sm text-neutral-900 dark:text-white leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2">
-                    {item.title}
-                  </h3>
-                </div>
-
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-normal mb-4">
-                  {item.summary}
-                </p>
+              {/* Number + title */}
+              <div className="flex items-start gap-2.5 mb-2.5">
+                <span className="w-5 h-5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  {index + 1}
+                </span>
+                <h3 className="text-[13px] font-semibold text-neutral-900 dark:text-white leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2">
+                  {item.title}
+                </h3>
               </div>
 
-              <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800/60 flex items-center justify-between">
-                <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${badge.badgeBg}`}>
-                  {badge.label}
+              {/* Summary */}
+              <p className="text-[12px] text-neutral-600 dark:text-neutral-400 leading-relaxed flex-1 mb-3">
+                {item.summary}
+              </p>
+
+              {/* Footer */}
+              <div className="pt-2.5 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+                <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider border ${cfg.badge}`}>
+                  <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+                  {imp}
                 </span>
-                <span className="text-[10px] text-neutral-400 capitalize">
-                  {item.importance || 'high'} priority
+                <span className="text-[10px] text-neutral-400 dark:text-neutral-500">
+                  #{index + 1}
                 </span>
               </div>
             </div>
           );
         })}
       </div>
+
+      {/* Footer expand */}
+      {hasMore && (
+        <button
+          type="button"
+          onClick={() => setShowAll(!showAll)}
+          className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-100 transition-colors duration-150 cursor-pointer"
+        >
+          {showAll ? (
+            <><ChevronUp className="w-3.5 h-3.5" />Show less</>
+          ) : (
+            <><ChevronDown className="w-3.5 h-3.5" />{takeaways.length - PREVIEW_COUNT} more takeaways</>
+          )}
+        </button>
+      )}
     </div>
   );
 };
