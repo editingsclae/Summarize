@@ -1,34 +1,40 @@
 import React from 'react';
-import { Zap } from 'lucide-react';
+import { Zap, Clock } from 'lucide-react';
 
 interface TLDRCardProps {
   tldr: string;
   readingTime?: string;
 }
 
-export const TLDRCard: React.FC<TLDRCardProps> = ({ 
-  tldr, 
-  readingTime = '2 min read' 
+export const TLDRCard: React.FC<TLDRCardProps> = ({
+  tldr,
+  readingTime = '2 min read',
 }) => {
   return (
-    <div className="bg-indigo-50/50 dark:bg-indigo-950/20 rounded-2xl border border-indigo-100/80 dark:border-indigo-900/30 p-5 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-      <div className="flex items-center justify-between gap-3 mb-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-            <Zap className="w-3.5 h-3.5 fill-current" />
+    <div className="bg-gradient-to-br from-indigo-50/60 via-white to-violet-50/40 dark:from-indigo-950/30 dark:via-neutral-900 dark:to-violet-950/20 rounded-xl border border-indigo-100/80 dark:border-indigo-900/40 overflow-hidden shadow-[0_1px_4px_rgba(99,102,241,0.08)]">
+      {/* Header */}
+      <div className="flex items-center justify-between px-5 py-3 border-b border-indigo-100/60 dark:border-indigo-900/30">
+        <div className="flex items-center gap-2">
+          <div className="w-6 h-6 rounded-md bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center shrink-0">
+            <Zap className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 fill-indigo-600 dark:fill-indigo-400" />
           </div>
-          <h2 className="text-sm font-bold text-neutral-900 dark:text-white tracking-tight">
+          <h2 className="text-sm font-semibold text-neutral-900 dark:text-white tracking-tight">
             TL;DR
           </h2>
         </div>
-        <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#0D1321] border border-indigo-100 dark:border-indigo-900/50 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 shadow-2xs">
+
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/70 dark:bg-neutral-800/70 border border-indigo-100 dark:border-indigo-900/50 text-[11px] font-medium text-indigo-500 dark:text-indigo-400 backdrop-blur-sm">
+          <Clock className="w-3 h-3" />
           {readingTime}
         </span>
       </div>
 
-      <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed">
-        {tldr}
-      </p>
+      {/* Body */}
+      <div className="px-5 py-4">
+        <p className="text-[13px] text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          {tldr}
+        </p>
+      </div>
     </div>
   );
 };
