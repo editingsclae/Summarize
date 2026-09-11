@@ -75,8 +75,8 @@ export const VideoInfoCard: React.FC<VideoInfoCardProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[#0D1321] rounded-2xl border border-neutral-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-none transition-colors">
-      <div className="flex flex-col lg:flex-row gap-5 lg:gap-6 items-start">
+    <div className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-colors">
+      <div className="flex flex-col lg:flex-row gap-4 lg:gap-5 items-start">
         {/* Left: Thumbnail with Play Button Overlay & Duration */}
         <div className="w-full lg:w-[320px] xl:w-[350px] shrink-0 aspect-video rounded-xl overflow-hidden bg-neutral-900 relative group shadow-xs border border-neutral-200/60 dark:border-neutral-800">
           {isPlayingInline ? (
@@ -120,12 +120,12 @@ export const VideoInfoCard: React.FC<VideoInfoCardProps> = ({
               </div>
               {/* Duration or Live Tag */}
               {isOngoingLive ? (
-                <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-bold tracking-widest uppercase shadow-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                   LIVE
                 </span>
               ) : durationDisplay && durationDisplay !== 'Unavailable' ? (
-                <span className="absolute bottom-2.5 right-2.5 px-1.5 py-0.5 rounded bg-black/85 backdrop-blur-xs text-white text-[10px] font-mono font-medium leading-none">
+                <span className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-md bg-black/80 backdrop-blur-sm text-white text-[10px] font-mono font-medium">
                   {durationDisplay}
                 </span>
               ) : null}
@@ -137,56 +137,52 @@ export const VideoInfoCard: React.FC<VideoInfoCardProps> = ({
         <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
           <div>
             {/* Title & Live Badge */}
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg sm:text-xl font-bold text-neutral-950 dark:text-white leading-snug tracking-tight">
+            <div className="flex flex-wrap items-start gap-2">
+              <h1 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white leading-snug tracking-tight flex-1">
                 {video.title}
               </h1>
               {isOngoingLive && (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-red-500/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 font-semibold text-[11px] border border-red-500/30 shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-600 dark:bg-red-500 inline-block animate-pulse" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 text-[11px] font-semibold border border-red-200 dark:border-red-900/50 shrink-0 mt-0.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block animate-pulse" />
                   LIVE
                 </span>
               )}
             </div>
 
             {/* Channel Info Row */}
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px] text-neutral-500 dark:text-neutral-400">
               {video.channelAvatar ? (
                 <img
                   src={video.channelAvatar}
                   alt={video.channel}
                   referrerPolicy="no-referrer"
                   className="w-5 h-5 rounded-full object-cover border border-neutral-200 dark:border-neutral-700 shrink-0"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
+                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
               ) : (
                 <div className="w-5 h-5 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-[10px] shrink-0">
                   {video.channel ? video.channel.charAt(0).toUpperCase() : 'Y'}
                 </div>
               )}
-              <span className="font-semibold text-neutral-800 dark:text-neutral-200">
-                {video.channel}
-              </span>
+              <span className="font-semibold text-neutral-800 dark:text-neutral-100">{video.channel}</span>
               <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400 shrink-0" />
-              <span>•</span>
+              <span className="text-neutral-300 dark:text-neutral-700">•</span>
               <span>{publishedDate}</span>
               {isOngoingLive && (
                 <>
-                  <span>•</span>
-                  <span className="font-medium text-red-600 dark:text-red-400">{viewsDisplay}</span>
+                  <span className="text-neutral-300 dark:text-neutral-700">•</span>
+                  <span className="font-semibold text-red-600 dark:text-red-400">{viewsDisplay}</span>
                 </>
               )}
             </div>
 
             {/* Action Buttons Row */}
-            <div className="mt-4 flex items-center gap-2 flex-nowrap overflow-x-auto no-scrollbar py-0.5">
+            <div className="mt-3.5 flex items-center gap-2 flex-wrap">
               <a
                 href={video.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-medium text-xs shadow-2xs transition-all shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-medium text-[13px] shadow-sm transition-all shrink-0 whitespace-nowrap"
               >
                 <Play className="w-3.5 h-3.5 fill-white" />
                 <span>Open on YouTube</span>
@@ -196,14 +192,14 @@ export const VideoInfoCard: React.FC<VideoInfoCardProps> = ({
                 type="button"
                 onClick={onSave}
                 disabled={isSaving}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer shrink-0 whitespace-nowrap active:scale-[0.98] ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border text-[13px] font-medium transition-all cursor-pointer shrink-0 whitespace-nowrap active:scale-[0.98] ${
                   isSaved
-                    ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400'
-                    : 'border-neutral-200/90 dark:border-neutral-750 bg-white dark:bg-neutral-850 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800'
-                } ${isSaving ? 'opacity-70 cursor-wait' : ''}`}
-                title={isSaved ? 'Remove from Bookmarked Summaries' : 'Save to Bookmarked Summaries (Firebase)'}
+                    ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'
+                    : 'border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-700'
+                } ${isSaving ? 'opacity-60 cursor-wait' : ''}`}
+                title={isSaved ? 'Remove from Bookmarked Summaries' : 'Save to Bookmarked Summaries'}
               >
-                <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''} ${isSaving ? 'animate-spin' : ''}`} />
+                <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''} ${isSaving ? 'animate-pulse' : ''}`} />
                 <span>{isSaving ? 'Saving...' : isSaved ? 'Saved' : 'Save'}</span>
               </button>
 
@@ -216,16 +212,16 @@ export const VideoInfoCard: React.FC<VideoInfoCardProps> = ({
                     setShowExportMenu(!showExportMenu);
                     setShowMoreMenu(false);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200/90 dark:border-neutral-750 bg-white dark:bg-neutral-850 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-medium transition-all cursor-pointer whitespace-nowrap active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-700 text-[13px] font-medium transition-all cursor-pointer whitespace-nowrap active:scale-[0.98]"
                   title="Export summary to PDF or Markdown"
                 >
-                  <Download className="w-3.5 h-3.5 text-indigo-500" />
+                  <Download className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
                   <span>Export</span>
                   <ChevronDown className="w-3 h-3 text-neutral-400" />
                 </button>
 
                 {showExportMenu && (
-                  <div className="absolute left-0 sm:right-0 sm:left-auto mt-2 w-56 rounded-xl bg-white dark:bg-[#0D1321] border border-neutral-200/80 dark:border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.08)] py-1.5 z-30 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute left-0 sm:right-0 sm:left-auto mt-2 w-56 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-[0_8px_24px_rgba(0,0,0,0.10)] py-1.5 z-30 animate-in fade-in zoom-in-95 duration-150">
                     <button
                       type="button"
                       id="card-export-pdf-btn"
