@@ -281,62 +281,73 @@ export const VideoInfoCard: React.FC<VideoInfoCardProps> = ({
         </div>
       </div>
 
-      {/* Professional Executive Metric Bar (Language, Duration, Views, Likes) */}
-      <div className="mt-5 pt-4 border-t border-neutral-100 dark:border-neutral-800/80">
-        <div className="grid grid-cols-2 md:grid-cols-4 rounded-xl bg-neutral-50/70 dark:bg-neutral-900/40 border border-neutral-200/80 dark:border-neutral-800 divide-y md:divide-y-0 md:divide-x divide-neutral-200/70 dark:divide-neutral-800/80 overflow-hidden">
+      {/* Metric bar — Language / Duration / Views / Likes */}
+      <div className="mt-4 pt-4 border-t border-neutral-100 dark:border-neutral-800/80">
+        <div className="grid grid-cols-2 md:grid-cols-4 rounded-xl border border-neutral-200 dark:border-neutral-800 divide-y md:divide-y-0 md:divide-x divide-neutral-200 dark:divide-neutral-800 overflow-hidden bg-neutral-50/50 dark:bg-neutral-900/30">
+
           {/* 1. Language */}
-          <div className="px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3 hover:bg-neutral-100/50 dark:hover:bg-neutral-800/40 transition-colors">
-            <div className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0 border border-neutral-200/60 dark:border-neutral-700/60">
-              <Globe className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100/40 dark:hover:bg-neutral-800/30 transition-colors duration-150">
+            <div className="w-6 h-6 rounded-md bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center shrink-0">
+              <Globe className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
             </div>
             <div className="min-w-0">
-              <span className="block text-[10px] font-medium text-neutral-400 dark:text-neutral-500 tracking-wider uppercase">Language</span>
-              <span className="block text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 truncate" title={formatLanguageName(video.language || language)}>
+              <p className="text-[10px] font-medium text-neutral-400 dark:text-neutral-500 uppercase tracking-widest leading-none mb-0.5">
+                Language
+              </p>
+              <p className="text-[13px] font-semibold text-neutral-900 dark:text-white truncate leading-tight" title={formatLanguageName(video.language || language)}>
                 {formatLanguageName(video.language || language)}
-              </span>
+              </p>
             </div>
           </div>
 
           {/* 2. Duration */}
-          <div className="px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3 hover:bg-neutral-100/50 dark:hover:bg-neutral-800/40 transition-colors">
-            <div className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0 border border-neutral-200/60 dark:border-neutral-700/60">
-              <Clock className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100/40 dark:hover:bg-neutral-800/30 transition-colors duration-150">
+            <div className="w-6 h-6 rounded-md bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center shrink-0">
+              <Clock className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
             </div>
             <div className="min-w-0">
-              <span className="block text-[10px] font-medium text-neutral-400 dark:text-neutral-500 tracking-wider uppercase">Duration</span>
-              <span className="block text-xs sm:text-sm font-semibold font-mono text-neutral-900 dark:text-neutral-100 truncate" title={durationDisplay}>
+              <p className="text-[10px] font-medium text-neutral-400 dark:text-neutral-500 uppercase tracking-widest leading-none mb-0.5">
+                Duration
+              </p>
+              <p className="text-[13px] font-semibold font-mono text-neutral-900 dark:text-white truncate leading-tight" title={durationDisplay}>
                 {durationDisplay}
-              </span>
+              </p>
             </div>
           </div>
 
           {/* 3. Views */}
-          <div className="px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3 hover:bg-neutral-100/50 dark:hover:bg-neutral-800/40 transition-colors">
-            <div className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0 border border-neutral-200/60 dark:border-neutral-700/60">
-              <Eye className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100/40 dark:hover:bg-neutral-800/30 transition-colors duration-150">
+            <div className="w-6 h-6 rounded-md bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center shrink-0">
+              <Eye className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
             </div>
             <div className="min-w-0">
-              <span className="block text-[10px] font-medium text-neutral-400 dark:text-neutral-500 tracking-wider uppercase">Views</span>
-              <span className="block text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 truncate" title={cleanViews}>
+              <p className="text-[10px] font-medium text-neutral-400 dark:text-neutral-500 uppercase tracking-widest leading-none mb-0.5">
+                Views
+              </p>
+              <p className="text-[13px] font-semibold text-neutral-900 dark:text-white truncate leading-tight" title={cleanViews}>
                 {cleanViews}
-              </span>
+              </p>
             </div>
           </div>
 
           {/* 4. Likes */}
-          <div className="px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3 hover:bg-neutral-100/50 dark:hover:bg-neutral-800/40 transition-colors">
-            <div className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 flex items-center justify-center shrink-0 border border-neutral-200/60 dark:border-neutral-700/60">
-              <ThumbsUp className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-3 px-4 py-3 hover:bg-neutral-100/40 dark:hover:bg-neutral-800/30 transition-colors duration-150">
+            <div className="w-6 h-6 rounded-md bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center shrink-0">
+              <ThumbsUp className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
             </div>
             <div className="min-w-0">
-              <span className="block text-[10px] font-medium text-neutral-400 dark:text-neutral-500 tracking-wider uppercase">Likes</span>
-              <span className="block text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 truncate" title={likesDisplay}>
+              <p className="text-[10px] font-medium text-neutral-400 dark:text-neutral-500 uppercase tracking-widest leading-none mb-0.5">
+                Likes
+              </p>
+              <p className="text-[13px] font-semibold text-neutral-900 dark:text-white truncate leading-tight" title={likesDisplay}>
                 {likesDisplay}
-              </span>
+              </p>
             </div>
           </div>
+
         </div>
       </div>
+
     </div>
   );
 };
