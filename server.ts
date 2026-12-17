@@ -15,7 +15,7 @@ import { generateStructuredSummary, translateStructuredSummary, answerVideoQuest
 import { SAMPLE_VIDEOS } from './src/services/sampleData';
 import { getLocalizedSampleSummary } from './src/services/sampleTranslations';
 
-const PORT = 3000;
+const PORT = 3002;
 
 // Simple in-memory rate limiter to protect endpoints
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
@@ -48,7 +48,10 @@ async function startServer() {
   const app = express();
 
   app.use(express.json({ limit: '10mb' }));
-  app.use(rateLimiter(60, 60000));
+  // Only throttle API endpoints. Applying this globally would also count Vite
+  // dev-server module/static requests (a single page load fires well over the
+  // limit), causing spurious 429 (Too Many Requests) errors in the browser.
+  app.use('/api', rateLimiter(60, 60000));
 
   // Health check
   app.get('/api/health', (req, res) => {
